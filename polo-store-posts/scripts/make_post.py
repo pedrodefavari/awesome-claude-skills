@@ -32,13 +32,13 @@ def font(name, size):
     return ImageFont.truetype(str(FONTS / name), size)
 
 
-def cover(img, w, h, foco_y=0.45):
+def cover(img, w, h, foco_y=0.45, foco_x=0.5):
     """Recorta a foto preenchendo w x h (como object-fit: cover)."""
     img = ImageOps.exif_transpose(img).convert("RGB")
     escala = max(w / img.width, h / img.height)
     nw, nh = round(img.width * escala), round(img.height * escala)
     img = img.resize((nw, nh), Image.LANCZOS)
-    x = (nw - w) // 2
+    x = int((nw - w) * foco_x)
     y = int((nh - h) * foco_y)
     return img.crop((x, y, x + w, y + h))
 
@@ -119,7 +119,7 @@ def tamanhos(d, x, y, lista):
 
 
 def montar(foto, args, w, h):
-    base = cover(Image.open(foto), w, h, foco_y=args.foco)
+    base = cover(Image.open(foto), w, h, foco_y=args.foco, foco_x=args.foco_x)
     # leve contraste/nitidez
     base = base.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=3))
 
@@ -172,6 +172,8 @@ def main():
     p.add_argument("--preco", default="")
     p.add_argument("--foco", type=float, default=0.45,
                    help="0 = mostra o topo da foto, 1 = mostra a base")
+    p.add_argument("--foco-x", dest="foco_x", type=float, default=0.5,
+                   help="0 = mostra a esquerda da foto, 1 = mostra a direita")
     p.add_argument("--formato", choices=["feed", "story", "ambos"], default="ambos")
     p.add_argument("--saida", default=".")
     p.add_argument("--nome", default="")
