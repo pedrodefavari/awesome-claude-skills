@@ -69,7 +69,7 @@ def quebra(draw, texto, fnt, largura):
     return linhas
 
 
-def marca(base, x, y, alinhamento="right"):
+def marca(base, x, y, alinhamento="right", cor=BRANCO, cor_estrela=CREME, sombra=True, tam=38):
     """Logo oficial (se existir em assets/logo.png) ou a marca em texto."""
     d = ImageDraw.Draw(base)
     if LOGO.exists():
@@ -78,15 +78,17 @@ def marca(base, x, y, alinhamento="right"):
         px = x - logo.width if alinhamento == "right" else x
         base.paste(logo, (px, y), logo)
         return
-    f1 = font("Lora-Bold.ttf", 38)
+    f1 = font("Lora-Bold.ttf", tam)
     t1 = "POLO STORE"
     w1 = d.textlength(t1, font=f1)
     px = x - w1 if alinhamento == "right" else x
-    d.text((px + 2, y + 2), t1, font=f1, fill=(0, 0, 0))
-    d.text((px, y), t1, font=f1, fill=BRANCO)
+    if sombra:
+        d.text((px + 2, y + 2), t1, font=f1, fill=(0, 0, 0))
+    d.text((px, y), t1, font=f1, fill=cor)
     cx = px + w1 / 2
+    k = tam / 38
     for dx in (-30, 0, 30):
-        estrela(d, cx + dx, y + 64, 9, CREME)
+        estrela(d, cx + dx * k, y + 64 * k, 9 * k, cor_estrela)
 
 
 def estrela(d, cx, cy, r, cor):
@@ -118,7 +120,7 @@ def tamanhos(d, x, y, lista):
     return x
 
 
-def montar(foto, args, w, h):
+def montar_degrade(foto, args, w, h):
     base = cover(Image.open(foto), w, h, foco_y=args.foco, foco_x=args.foco_x)
     # leve contraste/nitidez
     base = base.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=3))
@@ -162,6 +164,121 @@ def montar(foto, args, w, h):
     return base
 
 
+OFFWHITE = (246, 242, 234)
+
+
+def lista_tam(args):
+    return [t.strip().upper() for t in args.tamanhos.split(",") if t.strip()]
+
+
+def info_curta(args):
+    tam = lista_tam(args)
+    faixa = f"{tam[0]} ao {tam[-1]}" if len(tam) > 1 else (tam[0] if tam else "")
+    partes = [STATUS[args.status].title().replace("Entrega", "entrega")]
+    if faixa:
+        partes.append(faixa)
+    if args.preco:
+        partes.append(args.preco)
+    return "  ·  ".join(partes)
+
+
+def montar_minimal(foto, args, w, h):
+    """Foto limpa, quase sem texto: só a marca e uma etiqueta discreta."""
+    base = cover(Image.open(foto), w, h, foco_y=args.foco, foco_x=args.foco_x)
+    base = base.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=3))
+    # sombra suave só no topo pra marca aparecer
+    camada, mascara = gradiente(w, 260, 0, cor=(0, 0, 0), opac_max=110)
+    mascara = mascara.transpose(Image.FLIP_TOP_BOTTOM)
+    base.paste(camada, (0, 0), mascara)
+    topo = 90 if h > 1400 else 56
+    tam_marca = 34
+    f1 = font("Lora-Bold.ttf", tam_marca)
+    wm = ImageDraw.Draw(base).textlength("POLO STORE", font=f1)
+    marca(base, (w - wm) / 2, topo, alinhamento="left", sombra=False, tam=tam_marca)
+
+    d = ImageDraw.Draw(base)
+    f = font("Outfit-Bold.ttf", 28)
+    txt = info_curta(args).upper()
+    tw = d.textlength(txt, font=f)
+    hh, px = 64, 34
+    y = h - (190 if h > 1400 else 64) - hh
+    x = (w - tw - 2 * px) / 2
+    d.rounded_rectangle((x, y, x + tw + 2 * px, y + hh), radius=hh // 2, fill=VERDE)
+    d.text((w / 2, y + hh / 2), txt, font=f, fill=CREME, anchor="mm")
+    return base
+
+
+def montar_moldura(foto, args, w, h):
+    """Estilo catálogo: foto emoldurada em fundo off-white, texto em verde."""
+    base = Image.new("RGB", (w, h), OFFWHITE)
+    m = 48
+    alt_txt = 250 if h < 1400 else 420
+    topo = m if h < 1400 else 150
+    ph = h - topo - alt_txt
+    foto_img = cover(Image.open(foto), w - 2 * m, ph, foco_y=args.foco, foco_x=args.foco_x)
+    foto_img = foto_img.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=3))
+    base.paste(foto_img, (m, topo))
+    d = ImageDraw.Draw(base)
+
+    selo(d, m + 28, topo + 28, STATUS[args.status])
+
+    y = topo + ph + 42
+    f_tit = font("Lora-Italic.ttf", 58)
+    f_prod = font("Outfit-Bold.ttf", 28)
+    f_info = font("Outfit-Regular.ttf", 26)
+    linhas = quebra(d, args.titulo, f_tit, w - 2 * m - 300)
+    for i, l in enumerate(linhas):
+        d.text((m, y + i * 66), l, font=f_tit, fill=VERDE)
+    y2 = y + 66 * len(linhas) + 14
+    d.text((m, y2), args.produto.upper(), font=f_prod, fill=VERDE_CLARO)
+    tam = "  ".join(lista_tam(args))
+    info = tam + (f"   |   {args.preco}" if args.preco else "")
+    d.text((m, y2 + 42), info, font=f_info, fill=VERDE_CLARO)
+
+    marca(base, w - m, y + 4, cor=VERDE, cor_estrela=VERDE_CLARO, sombra=False, tam=34)
+    return base
+
+
+def montar_faixa(foto, args, w, h):
+    """Foto em cima, faixa verde sólida embaixo, sem texto em cima da peça."""
+    alt = 300 if h < 1400 else 520
+    base = Image.new("RGB", (w, h), VERDE)
+    foto_img = cover(Image.open(foto), w, h - alt, foco_y=args.foco, foco_x=args.foco_x)
+    foto_img = foto_img.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=3))
+    base.paste(foto_img, (0, 0))
+    d = ImageDraw.Draw(base)
+    m = 64
+    d.line((0, h - alt, w, h - alt), fill=CREME, width=4)
+    selo(d, m, (130 if h > 1400 else m), STATUS[args.status])
+
+    y = h - alt + 48
+    f_tit = font("Lora-Italic.ttf", 60)
+    f_prod = font("Outfit-Bold.ttf", 28)
+    f_rod = font("Outfit-Regular.ttf", 24)
+    linhas = quebra(d, args.titulo, f_tit, w - 2 * m - 280)
+    for i, l in enumerate(linhas):
+        d.text((m, y + i * 68), l, font=f_tit, fill=BRANCO)
+    y2 = y + 68 * len(linhas) + 12
+    d.text((m, y2), args.produto.upper() + "   ·   " + "  ".join(lista_tam(args)), font=f_prod, fill=CREME)
+    if args.preco:
+        d.text((w - m, y2 + 14), args.preco, font=font("Outfit-Bold.ttf", 40), fill=BRANCO, anchor="rm")
+    d.text((m, y2 + 52), "Direct ou WhatsApp  •  Enviamos para todo Brasil", font=f_rod, fill=CREME)
+    marca(base, w - m, y + 6, sombra=False, tam=34)
+    return base
+
+
+ESTILOS = {
+    "minimal": montar_minimal,
+    "moldura": montar_moldura,
+    "faixa": montar_faixa,
+    "degrade": montar_degrade,
+}
+
+
+def montar(foto, args, w, h):
+    return ESTILOS[args.estilo](foto, args, w, h)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--foto", required=True)
@@ -174,6 +291,7 @@ def main():
                    help="0 = mostra o topo da foto, 1 = mostra a base")
     p.add_argument("--foco-x", dest="foco_x", type=float, default=0.5,
                    help="0 = mostra a esquerda da foto, 1 = mostra a direita")
+    p.add_argument("--estilo", choices=["minimal", "moldura", "faixa", "degrade"], default="minimal")
     p.add_argument("--formato", choices=["feed", "story", "ambos"], default="ambos")
     p.add_argument("--saida", default=".")
     p.add_argument("--nome", default="")
