@@ -8,7 +8,7 @@ description: Cria posts de Instagram (feed 4:5 e story 9:16) e legendas no padr�
 Transforma a foto de uma peça em post pronto: imagem com a identidade da marca + legenda + sugestão de horário.
 
 ## Antes de começar
-**Estilo aprovado: foto limpa (referência @lojapubstore).** O dono REJEITOU os layouts com faixa, moldura, selo e texto em cima da foto (`make_post.py`). Use `scripts/foto_limpa.py` por padrão e leia `references/referencia-pubstore.md`. Só use `make_post.py` se o usuário pedir esse estilo.
+**Estilo aprovado: foto limpa (referência @lojapubstore).** O dono REJEITOU os layouts com faixa, moldura, selo e texto em cima da foto (`make_post.py`). Use `scripts/foto_limpa.py` por padrão (look `quente`) e leia `references/referencia-pubstore.md` e `references/referencia-fragnons.md`. Só use `make_post.py` se o usuário pedir esse estilo.
 
 Leia `references/marca.md` (identidade, paleta, tom de voz, hashtags). Para frases e legendas use `references/legendas.md`; para planejar a semana use `references/calendario.md`.
 

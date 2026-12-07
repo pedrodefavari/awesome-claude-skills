@@ -15,8 +15,30 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 FONTS = Path(__file__).resolve().parent.parent / "assets" / "fonts"
 
 
+LOOK = "neutro"
+
+
+def vinheta(img, forca=0.55):
+    w, h = img.size
+    m = Image.radial_gradient("L").resize((w, h), Image.LANCZOS)
+    m = m.point(lambda v: int(255 * forca * max(0, (v / 255 - 0.45) / 0.55) ** 1.6))
+    img.paste(Image.new("RGB", (w, h), (12, 9, 6)), (0, 0), m)
+    return img
+
+
 def tratar(img):
     img = ImageOps.exif_transpose(img).convert("RGB")
+    if LOOK == "quente":
+        # estilo "loja premium": sombras fundas, tom quente, vinheta
+        img = ImageEnhance.Contrast(img).enhance(1.18)
+        img = ImageEnhance.Brightness(img).enhance(0.93)
+        r, g, b = img.split()
+        r = r.point(lambda v: min(255, int(v * 1.06 + 4)))
+        b = b.point(lambda v: int(v * 0.90))
+        img = Image.merge("RGB", (r, g, b))
+        img = ImageEnhance.Color(img).enhance(1.08)
+        img = img.filter(ImageFilter.UnsharpMask(radius=2, percent=80, threshold=3))
+        return vinheta(img)
     img = ImageEnhance.Contrast(img).enhance(1.08)
     img = ImageEnhance.Color(img).enhance(1.05)
     return img.filter(ImageFilter.UnsharpMask(radius=2, percent=70, threshold=3))
@@ -56,9 +78,13 @@ def main():
     p.add_argument("--capa", default="")
     p.add_argument("--foco", type=float, default=0.4)
     p.add_argument("--foco-x", dest="foco_x", type=float, default=0.5)
+    p.add_argument("--look", choices=["neutro", "quente"], default="quente",
+                   help="quente = sombras fundas, tom quente e vinheta (padrão)")
     p.add_argument("--saida", default=".")
     p.add_argument("--nome", default="")
     a = p.parse_args()
+    global LOOK
+    LOOK = a.look
     out = Path(a.saida)
     out.mkdir(parents=True, exist_ok=True)
     if a.capa:
