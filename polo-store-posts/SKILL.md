@@ -8,6 +8,8 @@ description: Cria posts de Instagram (feed 4:5 e story 9:16) e legendas no padr�
 Transforma a foto de uma peça em post pronto: imagem com a identidade da marca + legenda + sugestão de horário.
 
 ## Antes de começar
+**Estilo aprovado: foto limpa (referência @lojapubstore).** O dono REJEITOU os layouts com faixa, moldura, selo e texto em cima da foto (`make_post.py`). Use `scripts/foto_limpa.py` por padrão e leia `references/referencia-pubstore.md`. Só use `make_post.py` se o usuário pedir esse estilo.
+
 Leia `references/marca.md` (identidade, paleta, tom de voz, hashtags). Para frases e legendas use `references/legendas.md`; para planejar a semana use `references/calendario.md`.
 
 ## Fluxo para cada peça
@@ -17,7 +19,13 @@ Leia `references/marca.md` (identidade, paleta, tom de voz, hashtags). Para fras
    - tamanhos (padrão `P,M,G,GG`)
    - preço: só exiba se o usuário informar
 2. **Escolher a frase de impacto** (até 6 palavras) no banco de frases ou criar uma no mesmo tom. Não repita a mesma frase em posts seguidos.
-3. **Gerar as imagens:**
+3. **Gerar as imagens (padrão: foto limpa):**
+   ```bash
+   python3 scripts/foto_limpa.py <foto> [--foco 0.4] [--foco-x 0.5] --saida <pasta> --nome <slug>
+   # capa de carrossel com 2-4 fotos e texto grosso:
+   python3 scripts/foto_limpa.py f1 f2 f3 --capa "LINHA 1|LINHA 2" --saida <pasta> --nome 01_capa
+   ```
+   Estilo antigo com arte (só se pedirem):
    ```bash
    python3 scripts/make_post.py --foto <foto> --titulo "<frase>" \
      --produto "<Nome da peça e cor>" --tamanhos "P,M,G,GG" --status pronta \
