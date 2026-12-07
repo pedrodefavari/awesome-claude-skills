@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbearia Exemplo</title>
+<meta name="claude:search" content="Site de uma página para barbearia de bairro: serviços com preços, horários com aviso de aberto ou fechado agora, endereço e botão para agendar pelo WhatsApp. Visual de barbearia clássica com poste listrado vermelho e branco, cadeira de couro e letreiro de placa. Modelo de demonstração com dados de exemplo, pensado para ser personalizado para cada barbearia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a neighbourhood barbershop's own site, confident and friendly
+   IDEA the shop's painted window sign and price board: slab lettering, a barber pole, a chalk-style price list
+   PICTURE an illustrated shop interior: leather chair, mirror, spinning barber pole, shelf of bottles
+   COLOUR ground white / night charcoal, ink near-black, pole red as dominant field, chrome grey support, brass accent
+   TYPE Alfa Slab One for signage + Barlow for text
+   LAYOUT laptop: name and CTA across the top of a red band, scene full width beneath; phone: name, scene, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141416);--ink:light-dark(#151517,#f3f1ec);--mut:light-dark(#55565c,#b4b3ae);--red:#c41e2e;--red2:light-dark(#a3141f,#e0404c);--chrome:light-dark(#e9eaec,#232327);--line:light-dark(#dedfe2,#34343a);--brass:#c9a24a;--card:light-dark(#f6f6f7,#1c1c1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.demo{background:var(--brass);color:#1b1508;font-weight:600;font-size:14px;text-align:center;padding:8px 16px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:10px max(5vw,16px)}
+.logo{font:22px/1 "Alfa Slab One",Georgia,serif;text-decoration:none;margin-right:auto}
+nav a.l{text-decoration:none;font-weight:600;font-size:15px;color:var(--mut)}
+nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;font-size:16px}
+.btn:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.wa{background:#1f9d55;color:#fff}.wa:hover{background:#17864a}
+.ghost{border-color:currentColor}
+.sm{min-height:40px;padding:0 16px;font-size:15px}
+.hero{background:var(--red);color:#fff}
+.hero .in{display:grid;gap:28px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
+h1,h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,76px)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:18px}
+.sub{font-size:19px;max-width:34em;margin:10px 0 0;opacity:.95}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .ghost{color:#fff}
+.status{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.22);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px;margin-top:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:#9aa0a6}
+.dot.on{background:#3ddc84}
+.fig{position:relative;aspect-ratio:21/8;min-height:240px;border-radius:18px;overflow:hidden;background:#2a1517}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(24px,4vw,56px);align-items:start}
+.board{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 22px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row b{font-size:18px}
+.row .p{font:20px/1.2 "Alfa Slab One",Georgia,serif;white-space:nowrap;color:var(--red2)}
+.row small{grid-column:1/-1;color:var(--mut);font-size:15px}
+.note{color:var(--mut);font-size:14px;margin-top:10px}
+.hours{list-style:none;padding:0;margin:0}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.hours li.today{font-weight:700;color:var(--red2)}
+.hours span:last-child{white-space:nowrap}
+.alt{background:var(--chrome)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px}
+.why div{background:var(--bg);border-radius:14px;padding:20px}
+.why b{display:block;font-size:19px;margin-bottom:4px}
+.why p{margin:0;color:var(--mut)}
+.addr{font-size:19px;margin:0 0 6px}
+.close{background:var(--red);color:#fff;text-align:center}
+.close h2{margin-bottom:10px}
+.close .cta{justify-content:center;margin-top:20px}
+footer{background:#151517;color:#d9d7d2;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:600px){nav a.l{display:none}.fig{aspect-ratio:4/3}.top{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.pole{animation:none!important}}
+@keyframes spin{to{transform:translateY(-40px)}}
+.pole{animation:spin 1.6s linear infinite}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden></div>
+
+<nav><div class="in">
+  <a class="logo" href="#inicio" id="logo">Barbearia</a>
+  <a class="l" href="#servicos">Serviços</a>
+  <a class="l" href="#horarios">Horários</a>
+  <a class="l" href="#local">Como chegar</a>
+  <a class="btn wa sm" id="navwa" href="#">Agendar</a>
+</div></nav>
+
+<header class="hero band" id="inicio"><div class="in">
+  <div class="top">
+    <div>
+      <h1 id="nome">Barbearia</h1>
+      <p class="sub" id="slogan"></p>
+      <div class="status"><span class="dot" id="dot"></span><span id="aberto">Verificando horário…</span></div>
+    </div>
+    <div class="cta">
+      <a class="btn wa" id="herowa" href="#">Agendar pelo WhatsApp</a>
+      <a class="btn ghost" href="#servicos">Ver preços</a>
+    </div>
+  </div>
+  <div class="fig" aria-hidden="true">
+    <svg viewBox="0 0 840 320" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="wall" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3a1d20"/><stop offset="1" stop-color="#24120f"/></linearGradient>
+        <linearGradient id="floor" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9d4ca"/><stop offset="1" stop-color="#b9b2a5"/></linearGradient>
+        <linearGradient id="glass" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8fa5b3"/><stop offset="1" stop-color="#4b5f6b"/></linearGradient>
+        <linearGradient id="chrome" x1="0" x2="1"><stop offset="0" stop-color="#7d8186"/><stop offset=".45" stop-color="#eef0f2"/><stop offset="1" stop-color="#8a8e93"/></linearGradient>
+        <linearGradient id="leather" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2b2b30"/><stop offset="1" stop-color="#121215"/></linearGradient>
+        <pattern id="stripes" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="skewY(-30)">
+          <rect width="40" height="40" fill="#fff"/><rect class="pole" y="0" width="40" height="13" fill="#c41e2e"/><rect class="pole" y="40" width="40" height="13" fill="#c41e2e"/>
+          <rect class="pole" y="20" width="40" height="6" fill="#1d3f8f"/><rect class="pole" y="60" width="40" height="6" fill="#1d3f8f"/>
+        </pattern>
+        <clipPath id="tube"><rect x="78" y="70" width="38" height="150" rx="19"/></clipPath>
+        <g id="bottle"><rect x="-7" y="-30" width="14" height="30" rx="3"/><rect x="-3" y="-38" width="6" height="9" fill="#111"/></g>
+      </defs>
+      <rect width="840" height="320" fill="url(#wall)"/>
+      <g fill="#ffffff" opacity=".05"><rect x="0" y="0" width="30" height="248"/><rect x="60" y="0" width="30" height="248"/><rect x="180" y="0" width="30" height="248"/><rect x="600" y="0" width="30" height="248"/><rect x="720" y="0" width="30" height="248"/><rect x="780" y="0" width="30" height="248"/></g>
+      <rect y="248" width="840" height="72" fill="url(#floor)"/>
+      <g fill="#a49c8d" opacity=".5"><rect x="0" y="248" width="840" height="3"/></g>
+      <g id="tiles"></g>
+      <!-- barber pole -->
+      <rect x="70" y="56" width="54" height="16" rx="6" fill="url(#chrome)"/>
+      <rect x="70" y="218" width="54" height="16" rx="6" fill="url(#chrome)"/>
+      <rect x="78" y="70" width="38" height="150" fill="#fff"/>
+      <g clip-path="url(#tube)"><rect x="60" y="30" width="80" height="240" fill="url(#stripes)"/></g>
+      <rect x="78" y="70" width="10" height="150" fill="#fff" opacity=".25"/>
+      <rect x="108" y="70" width="8" height="150" fill="#000" opacity=".15"/>
+      <!-- mirror -->
+      <rect x="300" y="34" width="240" height="150" rx="74" fill="#c9a24a"/>
+      <rect x="310" y="44" width="220" height="130" rx="64" fill="url(#glass)"/>
+      <path d="M340 70 L380 50 M350 100 L420 60" stroke="#fff" stroke-width="6" opacity=".25" stroke-linecap="round"/>
+      <!-- shelf -->
+      <rect x="296" y="196" width="248" height="8" rx="2" fill="#c9a24a"/>
+      <g id="bottles"></g>
+      <!-- chair -->
+      <ellipse cx="420" cy="300" rx="120" ry="12" fill="#000" opacity=".22"/>
+      <rect x="400" y="250" width="40" height="44" fill="url(#chrome)"/>
+      <ellipse cx="420" cy="296" rx="62" ry="10" fill="url(#chrome)"/>
+      <rect x="360" y="218" width="120" height="36" rx="12" fill="url(#leather)"/>
+      <rect x="372" y="110" width="96" height="118" rx="18" fill="url(#leather)"/>
+      <rect x="396" y="88" width="48" height="28" rx="10" fill="#1b1b1f"/>
+      <rect x="344" y="190" width="32" height="14" rx="6" fill="url(#chrome)"/>
+      <rect x="464" y="190" width="32" height="14" rx="6" fill="url(#chrome)"/>
+      <rect x="380" y="120" width="10" height="100" rx="5" fill="#fff" opacity=".08"/>
+      <!-- sign -->
+      <g transform="translate(640 70)">
+        <rect x="0" y="0" width="150" height="96" rx="10" fill="#151517" stroke="#c9a24a" stroke-width="4"/>
+        <text x="75" y="40" text-anchor="middle" fill="#c9a24a" font-family="Alfa Slab One, Georgia, serif" font-size="22">CORTE</text>
+        <text x="75" y="72" text-anchor="middle" fill="#fff" font-family="Barlow, sans-serif" font-weight="700" font-size="20">&amp; BARBA</text>
+      </g>
+      <!-- plant -->
+      <rect x="690" y="214" width="56" height="40" rx="6" fill="#7a3b22"/>
+      <g fill="#2f6b3a"><ellipse cx="704" cy="196" rx="12" ry="28" transform="rotate(-25 704 196)"/><ellipse cx="732" cy="192" rx="12" ry="30" transform="rotate(25 732 192)"/><ellipse cx="718" cy="186" rx="10" ry="32"/></g>
+    </svg>
+  </div>
+</div></header>
+
+<section class="band" id="servicos"><div class="in grid">
+  <div>
+    <h2>Serviços e preços</h2>
+    <div class="board" id="lista"></div>
+    <p class="note" id="notaPreco"></p>
+  </div>
+  <div id="horarios">
+    <h2>Horários</h2>
+    <ul class="hours" id="horas"></ul>
+    <p class="note">Chegou sem horário? Chama no WhatsApp que a gente encaixa se der.</p>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="in">
+  <h2 id="sobreT">Por que vir aqui</h2>
+  <div class="why" id="porque"></div>
+</div></section>
+
+<section class="band" id="local"><div class="in grid">
+  <div>
+    <h2>Como chegar</h2>
+    <p class="addr" id="end"></p>
+    <p class="note" id="ref"></p>
+    <div class="cta" style="margin-top:18px">
+      <a class="btn ghost" id="maps" href="#">Abrir no Google Maps</a>
+      <a class="btn ghost" id="insta" href="#">Instagram</a>
+    </div>
+  </div>
+  <div>
+    <h2>Fale com a gente</h2>
+    <p class="addr" id="fone"></p>
+    <p class="note">Respondemos pelo WhatsApp em horário de atendimento.</p>
+    <div class="cta" style="margin-top:18px"><a class="btn wa" id="locwa" href="#">Chamar no WhatsApp</a></div>
+  </div>
+</div></section>
+
+<section class="band close"><div class="in">
+  <h2>Bora dar um trato no visual?</h2>
+  <p class="sub" style="margin:0 auto">Agende seu horário em menos de um minuto.</p>
+  <div class="cta"><a class="btn wa" id="fimwa" href="#">Agendar pelo WhatsApp</a></div>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="in">
+  <span id="rodape"></span>
+  <span id="credito"></span>
+</div></footer>
+
+<script>
+{
+/* ======= DADOS DA BARBEARIA: troque só este bloco para cada cliente ======= */
+const SITE = {
+  nome: "Barbearia Exemplo",
+  slogan: "Corte na régua, barba alinhada e aquele café enquanto você espera.",
+  cidade: "Nova Andradina - MS",
+  endereco: "Rua Exemplo, 123 - Centro, Nova Andradina - MS",
+  referencia: "Endereço de exemplo",
+  whatsapp: "5567999990000",            // DDI + DDD + número, só dígitos
+  instagram: "barbeariaexemplo",
+  mensagemWhats: "Olá! Vi o site e quero agendar um horário.",
+  servicos: [
+    { nome: "Corte", preco: 35, obs: "Máquina e tesoura, com lavagem" },
+    { nome: "Barba", preco: 25, obs: "Toalha quente e navalha" },
+    { nome: "Corte + barba", preco: 55, obs: "O combo mais pedido" },
+    { nome: "Pezinho", preco: 10, obs: "Acabamento entre um corte e outro" },
+    { nome: "Sobrancelha", preco: 10, obs: "Na navalha" },
+    { nome: "Pigmentação", preco: 20, obs: "Barba ou cabelo" },
+    { nome: "Luzes / platinado", preco: 120, obs: "Valor a partir de, conforme o cabelo" }
+  ],
+  // 0=domingo ... 6=sábado; null = fechado
+  horarios: [null, null, ["09:00","20:00"], ["09:00","20:00"], ["09:00","20:00"], ["09:00","20:00"], ["08:00","18:00"]],
+  diferenciais: [
+    { t: "Hora marcada", d: "Agende pelo WhatsApp e chegue na sua vez, sem fila." },
+    { t: "Ambiente climatizado", d: "Ar-condicionado, café e a resenha de sempre." },
+    { t: "Pix e cartão", d: "Pague como preferir, no débito, crédito ou Pix." },
+    { t: "Atendimento infantil", d: "Corte para a criançada com paciência e capricho." }
+  ],
+  demo: true,                              // true = mostra a faixa de "modelo de demonstração"
+  feitoPor: "Site modelo · dados de exemplo"
+};
+/* ========================================================================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const brl = v => "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 0 });
+const dias = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+
+document.title = SITE.nome;
+$("nome").textContent = SITE.nome;
+$("logo").textContent = SITE.nome;
+$("slogan").textContent = SITE.slogan;
+$("sobreT").textContent = "Por que vir na " + SITE.nome;
+if (SITE.demo) { $("demo").hidden = false; $("demo").textContent = "Modelo de demonstração do site da " + SITE.nome + ". Preços, horários e endereço são exemplos."; }
+
+const wa = "https://wa.me/" + SITE.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(SITE.mensagemWhats);
+["navwa", "herowa", "locwa", "fimwa"].forEach(id => $(id).href = wa);
+
+$("lista").innerHTML = SITE.servicos.map(s => `<div class="row"><b>${esc(s.nome)}</b><span class="p">${esc(brl(s.preco))}</span>${s.obs ? `<small>${esc(s.obs)}</small>` : ""}</div>`).join("");
+$("notaPreco").textContent = SITE.demo ? "Preços de exemplo." : "Preços sujeitos a alteração.";
+
+const hoje = new Date().getDay();
+$("horas").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => {
+  const h = SITE.horarios[d];
+  return `<li class="${d === hoje ? "today" : ""}"><span>${dias[d]}${d === hoje ? " (hoje)" : ""}</span><span>${h ? esc(h[0].replace(":00", "h") + " às " + h[1].replace(":00", "h")) : "Fechado"}</span></li>`;
+}).join("");
+
+const agora = new Date(), min = agora.getHours() * 60 + agora.getMinutes();
+const m = t => { const [a, b] = t.split(":").map(Number); return a * 60 + b; };
+const h = SITE.horarios[hoje];
+if (h && min >= m(h[0]) && min < m(h[1])) { $("dot").classList.add("on"); $("aberto").textContent = "Aberto agora · até " + h[1].replace(":00", "h"); }
+else {
+  let txt = "Fechado agora";
+  for (let i = (h && min < m(h[0])) ? 0 : 1; i <= 7; i++) {
+    const d = (hoje + i) % 7, hh = SITE.horarios[d];
+    if (hh) { txt += " · abre " + (i === 0 ? "hoje" : i === 1 ? "amanhã" : dias[d].toLowerCase()) + " às " + hh[0].replace(":00", "h"); break; }
+  }
+  $("aberto").textContent = txt;
+}
+
+$("porque").innerHTML = SITE.diferenciais.map(x => `<div><b>${esc(x.t)}</b><p>${esc(x.d)}</p></div>`).join("");
+$("end").textContent = SITE.endereco;
+$("ref").textContent = SITE.referencia || "";
+$("maps").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SITE.nome + " " + SITE.endereco);
+if (SITE.instagram) $("insta").href = "https://instagram.com/" + encodeURIComponent(SITE.instagram); else $("insta").remove();
+const n = SITE.whatsapp.replace(/\D/g, "").replace(/^55/, "");
+$("fone").textContent = "(" + n.slice(0, 2) + ") " + n.slice(2, n.length - 4) + "-" + n.slice(-4);
+$("rodape").textContent = "© " + agora.getFullYear() + " " + SITE.nome + " · " + SITE.cidade;
+$("credito").textContent = SITE.feitoPor;
+
+/* cenário: azulejos do piso e frascos na prateleira */
+const ns = "http://www.w3.org/2000/svg";
+let tiles = "";
+for (let x = 0; x < 840; x += 42) tiles += `<line x1="${x}" y1="252" x2="${x - 40}" y2="320" stroke="#a49c8d" stroke-width="1.5" opacity=".45"/>`;
+$("tiles").innerHTML = tiles;
+const cores = ["#2f6b3a", "#c9a24a", "#7a3b22", "#1d3f8f", "#e8e3d8", "#c41e2e"];
+let b = "";
+for (let i = 0; i < 11; i++) { const x = 312 + i * 21, s = 0.8 + (i * 7 % 5) / 10; b += `<use href="#bottle" fill="${cores[i % cores.length]}" transform="translate(${x} 196) scale(${s})"/>`; }
+$("bottles").innerHTML = b;
+}
+</script>
+</body>
+</html>
